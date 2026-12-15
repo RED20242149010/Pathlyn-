@@ -1,0 +1,598 @@
+
+/* ==========================================
+   ADMIN PANEL
+========================================== */
+
+.admin-page {
+  min-height: 100vh;
+  background: #f0f5fa;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.admin-main {
+  width: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+/* NOTIFICATIONS */
+
+.admin-notification {
+  padding: 13px 17px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-error-message {
+  background: #fff0f2;
+  color: #d92745;
+  border: 1px solid #ffcbd3;
+}
+
+.admin-success-message {
+  background: #e9fbf3;
+  color: #008c62;
+  border: 1px solid #b8eed8;
+}
+
+.admin-info-note {
+  margin-top: 16px;
+  color: #647895;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-stat-card {
+  min-height: 147px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 17px;
+}
+
+.admin-stat-label {
+  color: #647895;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+}
+
+.admin-stat-number {
+  color: #172033;
+  font-size: 37px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.admin-stat-note {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.green {
+  color: #00b982;
+}
+
+.orange-text {
+  color: #ff9800;
+}
+
+.red-text {
+  color: #f43f5e;
+}
+
+/* ==========================================
+   MAIN CONTENT LAYOUT
+========================================== */
+
+.admin-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(300px, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.admin-panel-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 17px;
+}
+
+/* ==========================================
+   REPORT MANAGEMENT
+========================================== */
+
+.approval-panel {
+  padding: 23px;
+}
+
+.admin-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-panel-heading h2,
+.online-admins-panel h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.admin-add-button {
+  min-height: 40px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: #08b6cc;
+  color: #06101d;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-add-button:hover {
+  background: #00a2ba;
+}
+
+.admin-add-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   REPORT TABS
+========================================== */
+
+.admin-report-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #dce5ef;
+}
+
+.admin-report-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #647895;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-report-tab:hover {
+  border-color: #08b6cc;
+  color: #0899ad;
+}
+
+.admin-report-tab.active {
+  background: #e7faff;
+  border-color: #08b6cc;
+  color: #008da2;
+}
+
+.admin-tab-count {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.admin-report-tab.active .admin-tab-count {
+  background: #08b6cc;
+  color: #ffffff;
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th {
+  padding: 13px 12px;
+  border-bottom: 1px solid #dce5ef;
+  color: #647895;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #dce5ef;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.admin-location-cell {
+  color: #172033;
+  font-weight: 700;
+}
+
+.admin-issue {
+  font-weight: 700;
+}
+
+.admin-issue.red {
+  color: #ff3657;
+}
+
+.admin-issue.orange {
+  color: #f59e0b;
+}
+
+.admin-issue.cyan {
+  color: #06b6d4;
+}
+
+.admin-confidence {
+  color: #647895;
+  font-weight: 600;
+}
+
+/* STATUS BADGES */
+
+.admin-status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-status-badge.pending {
+  background: #fff5df;
+  color: #c47b00;
+}
+
+.admin-status-badge.under-review {
+  background: #e8f3ff;
+  color: #2873c8;
+}
+
+.admin-status-badge.resolved {
+  background: #e9fbf3;
+  color: #00a873;
+}
+
+.admin-status-badge.dismissed {
+  background: #fff0f2;
+  color: #e33c56;
+}
+
+.admin-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-approve-button,
+.admin-dismiss-button,
+.admin-resolve-button {
+  min-width: 70px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-approve-button {
+  background: #e9fbf3;
+  color: #00b982;
+}
+
+.admin-approve-button:hover {
+  background: #d2f7e7;
+}
+
+.admin-dismiss-button {
+  background: #fff0f2;
+  color: #ff3657;
+}
+
+.admin-dismiss-button:hover {
+  background: #ffe0e5;
+}
+
+.admin-resolve-button {
+  background: #e8f3ff;
+  color: #2873c8;
+}
+
+.admin-resolve-button:hover {
+  background: #d6eaff;
+}
+
+.admin-action-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-empty-state {
+  padding: 30px !important;
+  color: #647895;
+  text-align: center;
+}
+
+/* ==========================================
+   ADMIN INFORMATION
+========================================== */
+
+.online-admins-panel {
+  padding: 20px;
+}
+
+.online-admins-panel h2 {
+  margin-bottom: 17px;
+  font-size: 14px;
+}
+
+.online-admin-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.online-admin-row:last-child {
+  margin-bottom: 0;
+}
+
+.online-admin-avatar {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+}
+
+.cyan-avatar {
+  background: #08b6cc;
+}
+
+.orange-avatar {
+  background: #f59e0b;
+}
+
+.online-admin-row strong {
+  flex: 1;
+  color: #172033;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-online-status {
+  color: #00b982;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   ADD ENTRY MODAL
+========================================== */
+
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 14, 27, 0.6);
+}
+
+.admin-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.admin-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.admin-modal-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.admin-modal-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #172033;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.admin-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-modal label {
+  margin-top: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-modal input,
+.admin-modal select,
+.admin-modal textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #172033;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.admin-modal textarea {
+  resize: vertical;
+}
+
+.admin-modal input:focus,
+.admin-modal select:focus,
+.admin-modal textarea:focus {
+  border-color: #08b6cc;
+  box-shadow: 0 0 0 3px rgba(8, 182, 204, 0.12);
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.admin-cancel-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-cancel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+  .admin-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .online-admins-panel {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-main {
+    padding: 17px;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .admin-stat-card {
+    min-height: 125px;
+  }
+
+  .approval-panel {
+    padding: 16px;
+  }
+
+  .admin-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-report-tabs {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-report-tab {
+    justify-content: space-between;
+  }
+
+  .admin-table {
+    min-width: 760px;
+  }
+
+  .admin-action-buttons {
+    justify-content: flex-start;
+  }
+}
