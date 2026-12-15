@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Register.css";
 
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 function Register() {
   const navigate = useNavigate();
@@ -17,8 +17,18 @@ function Register() {
   const [loading, setLoading] = useState(false);
 
   // ================================================
+  // DISPLAY MESSAGE
+  // ================================================
+
+  const showMessage = (text, type = "error") => {
+    setMessage(text);
+    setMessageType(type);
+  };
+
+  // ================================================
   // REGISTER NEW USER
   // ================================================
+
   const handleRegister = async (event) => {
     event.preventDefault();
 
@@ -27,91 +37,147 @@ function Register() {
 
     const cleanUsername = username.trim();
 
-    // Validate required fields.
+    // Validate required fields
     if (!cleanUsername || !password || !confirmPassword) {
-      setMessage("Please fill in all fields.");
-      setMessageType("error");
+      showMessage("Please fill in all fields.");
       return;
     }
 
-    // Validate password confirmation.
-    if (password !== confirmPassword) {
-      setMessage("Passwords do not match.");
-      setMessageType("error");
+    // Validate username
+    if (cleanUsername.length < 3) {
+      showMessage("Username must contain at least 3 characters.");
       return;
     }
 
-    // Validate minimum password length.
+    // Validate password
     if (password.length < 6) {
-      setMessage("Password must be at least 6 characters.");
-      setMessageType("error");
+      showMessage("Password must be at least 6 characters.");
+      return;
+    }
+
+    // Confirm password
+    if (password !== confirmPassword) {
+      showMessage("Passwords do not match.");
       return;
     }
 
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/register/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify({
-          username: cleanUsername,
-          password: password,
-          confirm_password: confirmPassword,
-        }),
-      });
+      // ============================================
+      // STEP 1: REGISTER USER
+      // ============================================
 
-      // Safely handle a non-JSON response.
-      let data;
+      const registerResponse = await fetch(
+        `${API_BASE_URL}/api/register/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            username: cleanUsername,
+            password: password,
+            confirm_password: confirmPassword,
+          }),
+        }
+      );
 
-      try {
-        data = await response.json();
-      } catch {
-        throw new Error(
-          "The server returned an invalid response. Please try again."
+      const registerData = await registerResponse.json();
+
+      console.log("REGISTER RESPONSE:", registerData);
+
+      if (!registerResponse.ok || !registerData.success) {
+        showMessage(
+          registerData.message ||
+            registerData.error ||
+            "Registration failed. Please try again."
         );
-      }
-
-      console.log("REGISTRATION RESPONSE:", data);
-
-      if (!response.ok || !data.success) {
-        setMessage(data.message || "Registration failed. Please try again.");
-        setMessageType("error");
         return;
       }
 
-      // Save login information for the dashboard.
-      const registeredUsername = data.username || cleanUsername;
+      // ============================================
+      // STEP 2: LOGIN AFTER REGISTRATION
+      // ============================================
+
+      const loginResponse = await fetch(
+        `${API_BASE_URL}/api/login/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            username: cleanUsername,
+            password: password,
+          }),
+        }
+      );
+
+      const loginData = await loginResponse.json();
+
+      console.log("LOGIN RESPONSE:", loginData);
+
+      if (!loginResponse.ok || !loginData.success) {
+        showMessage(
+          "Account created successfully! Please sign in with your new account.",
+          "success"
+        );
+
+        setTimeout(() => {
+          navigate("/login", { replace: true });
+        }, 1200);
+
+        return;
+      }
+
+      // ============================================
+      // STEP 3: SAVE LOGIN INFORMATION
+      // ============================================
+
+      const registeredUsername =
+        loginData.username ||
+        registerData.username ||
+        cleanUsername;
 
       localStorage.setItem(
         "saferoute_username",
         registeredUsername
       );
 
+      localStorage.setItem(
+        "saferoute_role",
+        loginData.role || registerData.role || "General User"
+      );
+
       localStorage.setItem("saferoute_logged_in", "true");
 
-      // Show success feedback.
-      setMessage("Account created successfully! Redirecting...");
-      setMessageType("success");
+      // ============================================
+      // STEP 4: SUCCESS MESSAGE
+      // ============================================
 
-      // Redirect to the dashboard.
+      showMessage(
+        "Account created successfully! Redirecting to dashboard...",
+        "success"
+      );
+
+      // ============================================
+      // STEP 5: REDIRECT TO DASHBOARD
+      // ============================================
+
       setTimeout(() => {
         navigate("/", { replace: true });
-      }, 700);
+      }, 1000);
+
     } catch (error) {
       console.error("REGISTRATION ERROR:", error);
 
-      setMessage(
-        error.message ===
-          "The server returned an invalid response. Please try again."
-          ? error.message
-          : "Cannot connect to the Django server. Make sure it is running."
+      showMessage(
+        "Cannot connect to the Django server. Please make sure your backend is running."
       );
 
-      setMessageType("error");
     } finally {
       setLoading(false);
     }
@@ -120,6 +186,7 @@ function Register() {
   // ================================================
   // GO TO LOGIN PAGE
   // ================================================
+
   const handleLogin = () => {
     navigate("/login");
   };
@@ -127,15 +194,19 @@ function Register() {
   // ================================================
   // REGISTRATION UI
   // ================================================
+
   return (
     <div className="register-page">
       <div className="register-card">
+
         <div className="register-header">
-          <h1>SAFE ROUTE</h1>
+          <h1>PATHLYN</h1>
           <p>Create Your Account</p>
         </div>
 
         <form onSubmit={handleRegister}>
+
+          {/* USERNAME */}
           <div className="form-group">
             <label htmlFor="register-username">
               Username
@@ -148,11 +219,13 @@ function Register() {
               value={username}
               onChange={(event) => setUsername(event.target.value)}
               autoComplete="username"
+              minLength={3}
               required
               disabled={loading}
             />
           </div>
 
+          {/* PASSWORD */}
           <div className="form-group">
             <label htmlFor="register-password">
               Password
@@ -171,6 +244,7 @@ function Register() {
             />
           </div>
 
+          {/* CONFIRM PASSWORD */}
           <div className="form-group">
             <label htmlFor="register-confirm-password">
               Confirm Password
@@ -191,6 +265,7 @@ function Register() {
             />
           </div>
 
+          {/* SUCCESS / ERROR MESSAGE */}
           {message && (
             <div
               className={`register-message ${messageType}`}
@@ -201,6 +276,7 @@ function Register() {
             </div>
           )}
 
+          {/* REGISTER BUTTON */}
           <button
             type="submit"
             className="register-button"
@@ -209,6 +285,7 @@ function Register() {
             {loading ? "Creating Account..." : "Create Account"}
           </button>
 
+          {/* LOGIN LINK */}
           <div className="login-link">
             <span>Already have an account?</span>
 
@@ -220,6 +297,7 @@ function Register() {
               Sign In
             </button>
           </div>
+
         </form>
       </div>
     </div>
