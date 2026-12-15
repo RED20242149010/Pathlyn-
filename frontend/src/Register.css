@@ -1,0 +1,373 @@
+
+/* ==========================================
+   PATHLYN REGISTRATION PAGE
+========================================== */
+
+.register-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(6, 182, 212, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #f0f9ff, #f8fafc 55%, #ecfeff);
+
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+}
+
+/* ==========================================
+   REGISTRATION CARD
+========================================== */
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px 36px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  box-shadow:
+    0 15px 40px rgba(15, 23, 42, 0.08),
+    0 3px 10px rgba(15, 23, 42, 0.03);
+
+  animation: registerFadeIn 0.5s ease;
+}
+
+/* ==========================================
+   CARD ANIMATION
+========================================== */
+
+@keyframes registerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.register-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.register-header h1 {
+  margin: 0;
+
+  color: #0891b2;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.register-header p {
+  margin: 10px 0 0;
+
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   FORM
+========================================== */
+
+.register-card form {
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+.form-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  box-sizing: border-box;
+
+  border: 1px solid #dbe3ed;
+  border-radius: 9px;
+
+  outline: none;
+  background: #f8fafc;
+
+  color: #172033;
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:hover {
+  border-color: #94a3b8;
+}
+
+.form-group input:focus {
+  border-color: #06b6d4;
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.12);
+}
+
+.form-group input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  background: #f1f5f9;
+}
+
+/* ==========================================
+   SUCCESS AND ERROR MESSAGES
+========================================== */
+
+.register-message {
+  width: 100%;
+  margin: 5px 0 18px;
+  padding: 12px 13px;
+  box-sizing: border-box;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.register-message.error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.register-message.success {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+/* ==========================================
+   CREATE ACCOUNT BUTTON
+========================================== */
+
+.register-button {
+  width: 100%;
+  height: 49px;
+  margin-top: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.register-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0e7490, #0891b2);
+
+  box-shadow: 0 6px 15px rgba(8, 145, 178, 0.22);
+  transform: translateY(-1px);
+}
+
+.register-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.register-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================
+   LOGIN LINK
+========================================== */
+
+.login-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  margin-top: 25px;
+  text-align: center;
+}
+
+.login-link span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.login-link button {
+  padding: 3px 5px;
+
+  border: none;
+  background: transparent;
+
+  color: #0891b2;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.login-link button:hover:not(:disabled) {
+  color: #0e7490;
+  text-decoration: underline;
+}
+
+.login-link button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.register-card button:focus-visible {
+  outline: 3px solid rgba(6, 182, 212, 0.35);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 768px) {
+  .register-page {
+    padding: 25px 18px;
+  }
+
+  .register-card {
+    max-width: 420px;
+    padding: 34px 30px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .register-page {
+    min-height: 100vh;
+    padding: 20px 14px;
+  }
+
+  .register-card {
+    padding: 30px 22px;
+    border-radius: 14px;
+  }
+
+  .register-header {
+    margin-bottom: 27px;
+  }
+
+  .register-header h1 {
+    font-size: 28px;
+  }
+
+  .register-header p {
+    font-size: 13px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group input {
+    height: 46px;
+    font-size: 12px;
+  }
+
+  .register-button {
+    height: 47px;
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 350px) {
+  .register-card {
+    padding: 25px 17px;
+  }
+
+  .register-header h1 {
+    font-size: 25px;
+  }
+
+  .login-link span,
+  .login-link button {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .register-card {
+    animation: none;
+  }
+
+  .register-button,
+  .form-group input,
+  .login-link button {
+    transition: none;
+  }
+}
